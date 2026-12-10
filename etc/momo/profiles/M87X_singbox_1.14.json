@@ -78,7 +78,7 @@
   },
   "inbounds": [
     {
-      "tag": "🌐M28C_组网_SS_IN",
+      "tag": "🌐M87X_组网_SS_IN",
       "type": "shadowsocks",
       "listen": "::",
       "listen_port": 50000,
