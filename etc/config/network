@@ -1,0 +1,56 @@
+
+config interface 'loopback'
+	option device 'lo'
+	option proto 'static'
+	list ipaddr '127.0.0.1/8'
+
+config globals 'globals'
+	option dhcp_default_duid '00041b9f493d7950546d982f21bc3c4c88bd'
+	option ula_prefix 'fd36:2cc4:8af6::/48'
+
+config device
+	option name 'br-lan'
+	option type 'bridge'
+	list ports 'eth0'
+	option stp '1'
+	option priority '61440'
+
+config device
+	option name 'eth0'
+	option macaddr 'be:99:05:b5:2f:7d'
+
+config interface 'lan'
+	option device 'br-lan'
+	option proto 'static'
+	list ipaddr '192.168.1.1/24'
+	option ip6assign '60'
+	list dns '127.0.0.1'
+
+config device
+	option name 'eth1'
+	option macaddr 'be:99:05:b5:2f:7e'
+
+config interface 'wan'
+	option device 'eth1'
+	option proto 'dhcp'
+
+config interface 'wan6'
+	option device 'eth1'
+	option proto 'dhcpv6'
+
+config interface '2_1_2'
+	option modem_config '2_1_2'
+	option proto 'dhcp'
+	option defaultroute '1'
+	option metric '11'
+	option ifname 'usb0'
+	option device 'usb0'
+
+config interface '2_1_2v6'
+	option modem_config '2_1_2'
+	option proto 'dhcpv6'
+	option ifname '@2_1_2'
+	option device '@2_1_2'
+	option metric '11'
+	option extendprefix '1'
+

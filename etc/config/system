@@ -1,0 +1,45 @@
+
+config system
+	option hostname 'OpenWrt'
+	option timezone 'CST-8'
+	option zonename 'Asia/Shanghai'
+	option ttylogin '0'
+	option log_size '128'
+	option urandom_seed '0'
+
+config timeserver 'ntp'
+	option enabled '1'
+	option enable_server '0'
+	list server '0.openwrt.pool.ntp.org'
+	list server '1.openwrt.pool.ntp.org'
+	list server '2.openwrt.pool.ntp.org'
+	list server '3.openwrt.pool.ntp.org'
+
+config led 'led_lan'
+	option name 'LAN'
+	option sysfs 'mdio-bus:07:green:lan'
+	option trigger 'netdev'
+	option dev 'eth0'
+	option mode 'link tx rx'
+
+config led 'led_lan_link'
+	option name 'LAN 黄灯'
+	option sysfs 'mdio-bus:07:amber:lan'
+	option trigger 'netdev'
+	option dev 'eth0'
+	option mode 'link'
+
+config led 'led_wan'
+	option name 'WAN'
+	option sysfs 'mdio-bus:0f:green:wan'
+	option trigger 'netdev'
+	option dev 'eth1'
+	option mode 'link tx rx'
+
+config led 'led_wan_link'
+	option name 'WAN 黄灯'
+	option sysfs 'mdio-bus:0f:amber:wan'
+	option trigger 'netdev'
+	option dev 'eth1'
+	option mode 'link'
+
